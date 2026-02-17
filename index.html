@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Form</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #2196f3, #0d47a1);
+}
+
+.container{
+    background: rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:20px;
+    width:300px;
+    backdrop-filter: blur(10px);
+}
+
+h2{
+    text-align:center;
+    color:white;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>User Information</h2>
+<form onsubmit="showData(event)">
+<input type="text" id="name" placeholder="Your name" required>
+<input type="text" id="surname" placeholder="Your surname" required>
+<input type="email" id="email" placeholder="Your email" required>
+
+<label for="color">Choose your favorite color:</label>
+<input type="color" id="color">
+
+<button type="submit">SUBMIT</button>
+</form>
+</div>
+
+<script>
+function showData(e){
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let surname = document.getElementById("surname").value;
+    let email = document.getElementById("email").value;
+    let color = document.getElementById("color").value;
+
+    alert(
+        "User Information:\n\n" +
+        "Name: " + name +
+        "\nSurname: " + surname +
+        "\nEmail: " + email +
+        "\nFavorite Color: " + color
+    );
+}
+</script>
+</body>
+</html>
